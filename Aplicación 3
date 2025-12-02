@@ -1,0 +1,104 @@
+// Variable para controlar el ciclo del menú
+var continuar = true
+
+// Mientras la variable continuar sea verdadera, el menú seguirá ejecutándose
+while continuar {
+
+    // Muestra el menú de opciones
+    print("Calcular el area de las siguientes figuras\n 1 Area del cuadrado \n 2 Area del rectangulo \n 3 Area del triangulo \n 4 Area del ciculo \n 5 Salir \n Por favor introduce una opcion (numero) :")
+
+    // Lee la opción ingresada por el usuario y la convierte a Int
+    if let menu = readLine(), let entero = Int(menu) {
+
+        // Evalúa la opción del menú mediante switch
+        switch entero {
+
+        // --- CUADRADO ------------------------------------------
+        case 1:
+            print("Introduce el valor de un lado")
+
+            // Lee el valor del lado y lo convierte a Double
+            if let lado = readLine(), let num = Double(lado) {
+
+                // Calcula el área del cuadrado
+                let cuadrado = num * num
+
+                // Muestra el resultado
+                print("El area del cuadrado es: \(cuadrado)")
+
+            } else {
+                print("Ingresaste valores invalidos")
+            }
+
+        // --- RECTÁNGULO -----------------------------------------
+        case 2:
+            print("Introduce la base")
+
+            // Lee base
+            if let base = readLine(), let numb = Double(base) {
+                print("Introduce la altura")
+
+                // Lee altura
+                if let altura = readLine(), let numa = Double(altura) {
+
+                    // Calcula el área del rectángulo
+                    let rectangulo = numb * numa
+
+                    // Muestra el resultado
+                    print("El area del rectangulo es: \(rectangulo)")
+                }
+            } else {
+                print("Ingresaste valores invalidos")
+            }
+
+        // --- TRIÁNGULO ------------------------------------------
+        case 3:
+            print("Introduce la base")
+            
+            // Lee base
+            if let base = readLine(), let numb = Double(base) {
+                print("Introduce la altura")
+
+                // Lee altura
+                if let altura = readLine(), let numa = Double(altura) {
+
+                    // Calcula el área del triángulo
+                    let triangulo = (numb * numa) / 2
+
+                    // Muestra el resultado
+                    print("El area del triangulo es: \(triangulo)")
+                }
+            } else {
+                print("Ingresaste valores invalidos")
+            }
+
+        // --- CÍRCULO --------------------------------------------
+        case 4:
+            // Valor de pi
+            let pi = 3.1416
+
+            print("Introduce el radio del circulo")
+
+            // Lee el radio
+            if let radio = readLine(), let numr = Double(radio) {
+
+                // Calcula el área del círculo
+                let circulo = pi * (numr * numr)
+
+                // Muestra el resultado
+                print("El area del circulo es: \(circulo)")
+            } else {
+                print("Ingresaste valores invalidos")
+            }
+
+        // --- SALIR ----------------------------------------------
+        case 5:
+            continuar = false  // Termina el ciclo
+            print("Hasta luego")
+
+        // --- OPCIÓN INVÁLIDA ------------------------------------
+        default:
+            print("Opcion no reconocida. Por favor, elige un numero del 1 a 5")
+        }
+    }
+}
