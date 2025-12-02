@@ -1,0 +1,17 @@
+// Muestra un mensaje en pantalla pidiendo al usuario que escriba un valor
+print("Ingresa un valor")
+
+// Lee lo que el usuario escribe y valida que pueda convertirse a un número entero
+if let input = readLine(), let numero = Int(input) {
+    
+    // Usa un operador ternario para decidir si el número es par o impar
+    // Si el residuo de dividir entre 2 es 0 → es par, de lo contrario → es impar
+    let pareimpar = (numero % 2 == 0) ? "Es número par" : "Es número impar"
+    
+    // Imprime el resultado dependiendo de la condición evaluada
+    print(pareimpar)
+
+} else {
+    // Mensaje que aparece si el usuario escribe algo que no es un número válido
+    print("Por favor ingresa un número válido.")
+}
